@@ -1,0 +1,7 @@
+Vendors register with the Vendor role and are added to the Vendors group. After logging in, they are redirected to their dashboard, where they can create stores, add products, and edit or delete their own stores and products. All actions are checked for permissions and ownership to ensure security.
+
+Buyers register as Buyers and are added to the Buyers group. They can browse stores and products without logging in. Products can be added to a session-based cart, which persists as they browse. Buyers can view the cart, adjust quantities, and proceed to checkout. Upon checkout, orders and order items are saved, the cart is cleared, and an invoice is emailed. After purchase, buyers can leave reviews that are marked Verified; reviews left without purchase are marked Unverified.
+
+The password reset flow allows users to enter their email to request a reset. The system generates a time-limited token and sends a reset link via email. Clicking the link opens the reset form, and submitting a new password updates the account and invalidates the token.
+
+Access control ensures that unauthenticated users can browse products but cannot leave reviews or checkout. Buyers can manage their cart, checkout, and submit reviews, but cannot modify stores or products. Vendors can manage their own stores and products but cannot checkout items as a vendor.

@@ -1,0 +1,5 @@
+The system lets users register and log in as either Vendor or Buyer. Vendors can manage their stores and products, while buyers can browse all products, add items to a session-backed cart, checkout, and receive invoices by email. Buyers can also leave reviews, which are marked verified if they purchased the product. Password resets use time-limited tokens sent via email.
+
+The system should be beginner-friendly with clear code and templates, reliable session handling for carts, a simple and readable UI that works on mobile, and email functionality via a configured backend (console in development, SMTP in production). The database uses MariaDB/MySQL, and migrations should run cleanly.
+
+It assumes a local Django development environment, no third-party authentication, and no real payment gateway—checkout simulates purchases for review verification. Success is measured by proper role-based access, persistent carts that clear after checkout, correct email generation, and verified/unverified review display according to purchase history.

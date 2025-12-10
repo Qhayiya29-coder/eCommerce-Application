@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ecommerce</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar is-light" role="navigation">
+        <div class="navbar-menu is-active">
+            <div class="navbar-start">
+                <a class="navbar-item" href="{% url 'home' %}">Home</a>
+                <a class="navbar-item" href="{% url 'product_list' %}">Products</a>
+                <a class="navbar-item" href="{% url 'cart_view' %}">Cart</a>
+            </div>
+            <div class="navbar-end">
+                {% if user.is_authenticated %}
+                    <div class="navbar-item">Hello, {{ user.username }}</div>
+                    <a class="navbar-item" href="{% url 'logout' %}">Logout</a>
+                    {% if user.groups.filter(name='Vendors').exists %}
+                        <a class="navbar-item" href="{% url 'vendor_dashboard' %}">Vendor</a>
+                    {% endif %}
+                {% else %}
+                    <a class="navbar-item" href="{% url 'login' %}">Login</a>
+                    <a class="navbar-item" href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <section class="section">
+        <div class="container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="notification is-info">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </section>
+</body>
+</html>
+

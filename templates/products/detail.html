@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="title">{{ product.name }}</h1>
+<p>Store: {{ product.store.name }}</p>
+<p>Price: ${{ product.price }}</p>
+<p>{{ product.description }}</p>
+<a class="button is-link" href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+
+<h2 class="subtitle">Reviews</h2>
+<ul>
+    {% for review in reviews %}
+    <li>
+        <strong>{{ review.user.username }}</strong>
+        <span>Rating: {{ review.rating }}</span>
+        {% if review.verified %}<span class="tag is-success">Verified</span>{% else %}<span class="tag is-warning">Unverified</span>{% endif %}
+        <p>{{ review.comment }}</p>
+    </li>
+    {% empty %}
+    <li>No reviews yet.</li>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<h3 class="subtitle">Add Review</h3>
+<form method="post" action="{% url 'submit_review' product.id %}">
+    {% csrf_token %}
+    {{ review_form.as_p }}
+    <button class="button is-primary" type="submit">Submit</button>
+</form>
+{% else %}
+<p>Please login to write a review.</p>
+{% endif %}
+{% endblock %}
+

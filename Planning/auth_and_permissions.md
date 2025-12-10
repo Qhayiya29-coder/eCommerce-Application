@@ -1,0 +1,5 @@
+For authentication, I will use Django’s built-in auth system and a simple custom signup form where users can choose whether they are a Vendor or a Buyer. After the user registers, they will be added to the appropriate group, and when they log in, they will be redirected to the correct page based on their role.
+
+I will create two groups in Django: Vendors and Buyers. Vendors will be allowed to add, update, and manage their stores and products, while Buyers will be able to place orders and write reviews. To secure the system, I will use login_required and check permissions with user.has_perm whenever a user tries to perform an important action. Vendor pages will only display and allow editing of their own stores and products.
+
+For password resets, I will create a token model that stores the user, the token value, expiry time, and whether it has been used. When a password reset is requested, a token will be generated and emailed to the user. The reset page will verify the token, allow the user to set a new password, and then mark the token as used. Expired or invalid tokens won’t be accepted.

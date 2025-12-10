@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="title">Products</h1>
+<div class="columns is-multiline">
+    {% for product in products %}
+    <div class="column is-one-quarter">
+        <div class="box">
+            <p><strong>{{ product.name }}</strong></p>
+            <p>${{ product.price }}</p>
+            <p>Store: {{ product.store.name }}</p>
+            <a class="button is-small" href="{% url 'product_detail' product.id %}">View</a>
+            <a class="button is-small is-link" href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
